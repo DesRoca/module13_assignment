@@ -133,7 +133,13 @@ document.addEventListener('DOMContentLoaded', function() {
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(data.detail || 'Login failed');
+              const message = Array.isArray(data.detail)
+                ? data.detail.map(error => error.msg).join(', ')
+                : typeof data.detail === 'string'
+                  ? data.detail
+                  : 'Login failed';
+
+              throw new Error(message);
             }
 
             // Store tokens and user data
