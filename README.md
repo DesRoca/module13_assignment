@@ -1,264 +1,107 @@
-# 📦 Project Setup
+# IS601 Module 13: Assignment-JWT Login/Registration with Client-Side Validation & Playwright E2E 
 
----
+## Objective
+For this assignment, I implemented JWT-based authentication for user registration and login. Additionally, I created front-end pages for registration and login, implemented Playwright E2E tests, and maintained a CI/CD pipeline for automated testing and deployment to Docker Hub.
 
-# 🧩 1. Install Homebrew (Mac Only)
+## My Github Repository
+https://github.com/DesRoca/module13_assignment
 
-> Skip this step if you're on Windows.
+## My Github Actions Workflow
+https://github.com/DesRoca/module13_assignment/actions
 
-Homebrew is a package manager for macOS.  
-You’ll use it to easily install Git, Python, Docker, etc.
+## My DockerHub Image
+https://hub.docker.com/repository/docker/desroca/601_module9/tags/9711985809520cf2cebd023c908622b63f1baddf/sha256-24c0a3cff6dfaaa86c625eab1709b715b96d3853f7f2c01a15047645524f7634
 
-**Install Homebrew:**
+# Instructions
 
-```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
+## Running the Application Locally
 
-**Verify Homebrew:**
+### Prerequisites
+- Python 3.12
+- PostgreSQL
+- Docker Desktop
+- Git
 
-```bash
-brew --version
-```
+1. Clone the repository
 
-If you see a version number, you're good to go.
+git clone https://github.com/DesRoca/module13_assignment.git
+cd module13_assignment
 
----
+2. Create and activate a virtual environment
 
-# 🧩 2. Install and Configure Git
+python3.12 -m venv venv
+source venv/bin/activate
 
-## Install Git
+3. Install dependencies
 
-- **MacOS (using Homebrew)**
-
-```bash
-brew install git
-```
-
-- **Windows**
-
-Download and install [Git for Windows](https://git-scm.com/download/win).  
-Accept the default options during installation.
-
-**Verify Git:**
-
-```bash
-git --version
-```
-
----
-
-## Configure Git Globals
-
-Set your name and email so Git tracks your commits properly:
-
-```bash
-git config --global user.name "Your Name"
-git config --global user.email "your_email@example.com"
-```
-
-Confirm the settings:
-
-```bash
-git config --list
-```
-
----
-
-## Generate SSH Keys and Connect to GitHub
-
-> Only do this once per machine.
-
-1. Generate a new SSH key:
-
-```bash
-ssh-keygen -t ed25519 -C "your_email@example.com"
-```
-
-(Press Enter at all prompts.)
-
-2. Start the SSH agent:
-
-```bash
-eval "$(ssh-agent -s)"
-```
-
-3. Add the SSH private key to the agent:
-
-```bash
-ssh-add ~/.ssh/id_ed25519
-```
-
-4. Copy your SSH public key:
-
-- **Mac/Linux:**
-
-```bash
-cat ~/.ssh/id_ed25519.pub | pbcopy
-```
-
-- **Windows (Git Bash):**
-
-```bash
-cat ~/.ssh/id_ed25519.pub | clip
-```
-
-5. Add the key to your GitHub account:
-   - Go to [GitHub SSH Settings](https://github.com/settings/keys)
-   - Click **New SSH Key**, paste the key, save.
-
-6. Test the connection:
-
-```bash
-ssh -T git@github.com
-```
-
-You should see a success message.
-
----
-
-# 🧩 3. Clone the Repository
-
-Now you can safely clone the course project:
-
-```bash
-git clone <repository-url>
-cd <repository-directory>
-```
-
----
-
-# 🛠️ 4. Install Python 3.10+
-
-## Install Python
-
-- **MacOS (Homebrew)**
-
-```bash
-brew install python
-```
-
-- **Windows**
-
-Download and install [Python for Windows](https://www.python.org/downloads/).  
-✅ Make sure you **check the box** `Add Python to PATH` during setup.
-
-**Verify Python:**
-
-```bash
-python3 --version
-```
-or
-```bash
-python --version
-```
-
----
-
-## Create and Activate a Virtual Environment
-
-(Optional but recommended)
-
-```bash
-python3 -m venv venv
-source venv/bin/activate   # Mac/Linux
-venv\Scripts\activate.bat  # Windows
-```
-
-### Install Required Packages
-
-```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
-```
 
----
+4. Configure the database
 
-# 🐳 5. (Optional) Docker Setup
+The application uses PostgreSQL through SQLAlchemy. Configure the database connection using the DATABASE_URL environment variable or the existing database configuration in app/config.py.
 
-> Skip if Docker isn't used in this module.
+Make sure PostgreSQL is running and the appropriate database has been created before starting the application.
 
-## Install Docker
+5. Run the application
 
-- [Install Docker Desktop for Mac](https://www.docker.com/products/docker-desktop/)
-- [Install Docker Desktop for Windows](https://www.docker.com/products/docker-desktop/)
+Start the FastAPI application with:
 
-## Build Docker Image
+uvicorn app.main:app --reload
 
-```bash
-docker build -t <image-name> .
-```
+The application will be available at:
+- Front-End Registration Page: http://localhost:8000/register
+- Front-End Login Page: http://localhost:8000/login
+- Swagger UI: http://localhost:8000/docs
 
-## Run Docker Container
+## Authentication
 
-```bash
-docker run -it --rm <image-name>
-```
+The application includes registration and login functionality using JWT authentication.
 
----
+- Users can register by providing their username, email, first name, last name, and password.
+- Passwords are validated and securely hashed.
+- Users can log in with their registered credentials.
+- Successful login returns an access token.
+- Invalid login attempts display an error message.
 
-# 🚀 6. Running the Project
+## Running Tests Locally
 
-- **Without Docker**:
+Run the complete test suite:
 
-```bash
-python main.py
-```
+pytest
 
-(or update this if the main script is different.)
+### Playwright End-to-End Tests
 
-- **With Docker**:
+The authentication end-to-end tests use Playwright to test the registration and login pages through a browser.
 
-```bash
-docker run -it --rm <image-name>
-```
+Run the authentication tests with:
 
----
+pytest tests/e2e/test_authentication.py -v
 
-# 📝 7. Submission Instructions
+The tests cover:
+- Successful user registration
+- Successful user login
+- Registration with a password that is too short
+- Login with an incorrect password
 
-After finishing your work:
+## CI/CD Pipeline
 
-```bash
-git add .
-git commit -m "Complete Module X"
-git push origin main
-```
+The GitHub Actions workflow automatically runs when changes are pushed to the main branch or when a pull request is created.
 
-Then submit the GitHub repository link as instructed.
+The workflow includes:
+- Running unit tests
+- Running integration tests
+- Running Playwright end-to-end tests
+- Performing a Trivy security scan
+- Building and pushing the Docker image to Docker Hub after the required jobs pass
 
----
+The Docker image is deployed to Docker Hub after the tests and security scan complete successfully.
 
-# 🔥 Useful Commands Cheat Sheet
+## Docker Hub
 
-| Action                         | Command                                          |
-| ------------------------------- | ------------------------------------------------ |
-| Install Homebrew (Mac)          | `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"` |
-| Install Git                     | `brew install git` or Git for Windows installer |
-| Configure Git Global Username  | `git config --global user.name "Your Name"`      |
-| Configure Git Global Email     | `git config --global user.email "you@example.com"` |
-| Clone Repository                | `git clone <repo-url>`                          |
-| Create Virtual Environment     | `python3 -m venv venv`                           |
-| Activate Virtual Environment   | `source venv/bin/activate` / `venv\Scripts\activate.bat` |
-| Install Python Packages        | `pip install -r requirements.txt`               |
-| Build Docker Image              | `docker build -t <image-name> .`                |
-| Run Docker Container            | `docker run -it --rm <image-name>`               |
-| Push Code to GitHub             | `git add . && git commit -m "message" && git push` |
+### Docker Hub Repository:
+https://hub.docker.com/r/desroca/601_module9
 
----
+Pull the latest image using:
 
-# 📋 Notes
-
-- Install **Homebrew** first on Mac.
-- Install and configure **Git** and **SSH** before cloning.
-- Use **Python 3.10+** and **virtual environments** for Python projects.
-- **Docker** is optional depending on the project.
-
----
-
-# 📎 Quick Links
-
-- [Homebrew](https://brew.sh/)
-- [Git Downloads](https://git-scm.com/downloads)
-- [Python Downloads](https://www.python.org/downloads/)
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-- [GitHub SSH Setup Guide](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)
+docker pull desroca/601_module9:latest
