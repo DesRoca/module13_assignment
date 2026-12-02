@@ -6,22 +6,19 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Install system dependencies
+# Install only the runtime dependency needed for the health check
 RUN apt-get update && \
     apt-get upgrade -y && \
-    apt-get install -y --no-install-recommends gcc python3-dev libssl-dev curl && \
+    apt-get install -y --no-install-recommends curl && \
     rm -rf /var/lib/apt/lists/*
-
-# Upgrade pip and essential Python tools
-RUN python -m pip install --upgrade pip "setuptools>=78.1.1" wheel
-
-# Create non-root user
-RUN groupadd -r appgroup && \
-    useradd -r -g appgroup appuser
 
 # Copy dependencies and install them
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
+
+# Create non-root user
+RUN groupadd -r appgroup && \
+    useradd -r -g appgroup appuser
 
 # Copy application code
 COPY . .
