@@ -190,7 +190,7 @@ def fastapi_server():
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,
-        cwd='.'  # ensure the working directory is set correctly
+        cwd='.'
     )
 
     # IMPORTANT: Use the /health endpoint for the check!
